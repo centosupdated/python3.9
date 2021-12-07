@@ -13,11 +13,11 @@ URL: https://www.python.org/
 
 #  WARNING  When rebasing to a new Python version,
 #           remember to update the python3-docs package as well
-%global general_version %{pybasever}.6
+%global general_version %{pybasever}.9
 #global prerel ...
 %global upstream_version %{general_version}%{?prerel}
 Version: %{general_version}%{?prerel:~%{prerel}}
-Release: 6%{?dist}
+Release: 1%{?dist}
 License: Python
 
 
@@ -313,7 +313,7 @@ Patch1: 00001-rpath.patch
 # See https://bugzilla.redhat.com/show_bug.cgi?id=556092
 Patch111: 00111-no-static-lib.patch
 
-# 00189 # 4242864a6a12f1f4cf9fd63a6699a73f35261aa3
+# 00189 # d06cf137c00fd3907b436fdb92a8f007a7f2fb50
 # Instead of bundled wheels, use our RPM packaged wheels
 #
 # We keep them in /usr/share/python-wheels
@@ -325,8 +325,8 @@ Patch189: 00189-use-rpm-wheels.patch
 # The versions are written in Lib/ensurepip/__init__.py, this patch removes them.
 # When the bundled setuptools/pip wheel is updated, the patch no longer applies cleanly.
 # In such cases, the patch needs to be amended and the versions updated here:
-%global pip_version 21.1.3
-%global setuptools_version 56.0.0
+%global pip_version 21.2.4
+%global setuptools_version 58.1.0
 
 # 00251 # 2eabd04356402d488060bc8fe316ad13fc8a3356
 # Change user install location
@@ -352,6 +352,20 @@ Patch251: 00251-change-user-install-location.patch
 # Downstream only: only used when building RPM packages
 # Ideally, we should talk to upstream and explain why we don't want this
 Patch328: 00328-pyc-timestamp-invalidation-mode.patch
+
+# 00329 #
+# Support OpenSSL FIPS mode
+# - In FIPS mode, OpenSSL wrappers are always used in hashlib
+# - The "usedforsecurity" keyword argument can be used to the various digest
+#   algorithms in hashlib so that you can whitelist a callsite with
+#   "usedforsecurity=False"
+# - OpenSSL wrappers for the hashes blake2{b512,s256},
+# - In FIPS mode, the blake2 hashes use OpenSSL wrappers
+#   and do not offer extended functionality (keys, tree hashing, custom digest size)
+#
+# - The patch, in its current state, is in a preliminary form to set the groundwork
+#   for refining Python's FIPS compatibility until OpenSSL is FIPS ready.
+Patch329: 00329-fips.patch
 
 # 00353 # ab4cc97b643cfe99f567e3a03e5617b507183771
 # Original names for architectures with different names downstream
@@ -1772,6 +1786,22 @@ CheckPython optimized
 # ======================================================
 
 %changelog
+* Tue Nov 16 2021 Tomáš Hrnčiar <thrnciar@redhat.com> - 3.9.9-1
+- Update to 3.9.9
+Resolves: rhbz#2024322
+
+* Mon Nov 08 2021 Tomáš Hrnčiar <thrnciar@redhat.com> - 3.9.8-1
+- Update to 3.9.8
+Resolves: rhbz#2003759
+
+* Thu Sep 09 2021 Miro Hrončok <mhroncok@redhat.com> - 3.9.7-1
+- Update to 3.9.7
+Resolves: rhbz#1995162
+
+* Fri Sep 03 2021 Charalampos Stratakis <cstratak@redhat.com> - 3.9.6-7
+- Add preliminary FIPS mode patch
+Related: rhbz#1942527
+
 * Thu Aug 19 2021 DJ Delorie <dj@redhat.com> - 3.9.6-6
 - Rebuilt for libffi 3.4.2 SONAME transition.
   Related: rhbz#1891914
