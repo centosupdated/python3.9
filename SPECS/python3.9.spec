@@ -17,7 +17,7 @@ URL: https://www.python.org/
 #global prerel ...
 %global upstream_version %{general_version}%{?prerel}
 Version: %{general_version}%{?prerel:~%{prerel}}
-Release: 1%{?dist}
+Release: 1%{?dist}.1
 License: Python
 
 
@@ -408,6 +408,16 @@ Patch353: 00353-architecture-names-upstream-downstream.patch
 #
 # Tracker bug: https://bugzilla.redhat.com/show_bug.cgi?id=2075390
 Patch382: 00382-cve-2015-20107.patch
+
+# 00391 #
+# CVE-2022-42919
+#
+# Local privilege escalation via the multiprocessing forkserver start method.
+#
+# Upstream: https://github.com/python/cpython/issues/97514
+#
+# Tracker bug: https://bugzilla.redhat.com/show_bug.cgi?id=2138705
+Patch391: 00391-cve-2022-42919.patch
 
 # (New patches go here ^^^)
 #
@@ -1810,6 +1820,10 @@ CheckPython optimized
 # ======================================================
 
 %changelog
+* Mon Nov 07 2022 Lumír Balhar <lbalhar@redhat.com> - 3.9.14-1.1
+- Fix for CVE-2022-42919
+Resolves: rhbz#2138705
+
 * Wed Sep 21 2022 Charalampos Stratakis <cstratak@redhat.com> - 3.9.14-1
 - Update to 3.9.14
 - Security fixes for CVE-2020-10735 and CVE-2021-28861
