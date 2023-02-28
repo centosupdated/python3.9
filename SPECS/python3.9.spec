@@ -17,7 +17,7 @@ URL: https://www.python.org/
 #global prerel ...
 %global upstream_version %{general_version}%{?prerel}
 Version: %{general_version}%{?prerel:~%{prerel}}
-Release: 1%{?dist}.1
+Release: 1%{?dist}.2
 License: Python
 
 
@@ -418,6 +418,15 @@ Patch382: 00382-cve-2015-20107.patch
 #
 # Tracker bug: https://bugzilla.redhat.com/show_bug.cgi?id=2138705
 Patch391: 00391-cve-2022-42919.patch
+
+# 00394 #
+# CVE-2022-45061: CPU denial of service via inefficient IDNA decoder
+#
+# gh-98433: Fix quadratic time idna decoding.
+#
+# There was an unnecessary quadratic loop in idna decoding. This restores
+# the behavior to linear.
+Patch394: 00394-cve-2022-45061-cpu-denial-of-service-via-inefficient-idna-decoder.patch
 
 # (New patches go here ^^^)
 #
@@ -1820,6 +1829,10 @@ CheckPython optimized
 # ======================================================
 
 %changelog
+* Mon Jan 09 2023 Charalampos Stratakis <cstratak@redhat.com> - 3.9.14-1.2
+- Security fix for CVE-2022-45061
+Resolves: rhbz#2144072
+
 * Mon Nov 07 2022 Lumír Balhar <lbalhar@redhat.com> - 3.9.14-1.1
 - Fix for CVE-2022-42919
 Resolves: rhbz#2138705
