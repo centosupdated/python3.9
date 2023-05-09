@@ -13,11 +13,11 @@ URL: https://www.python.org/
 
 #  WARNING  When rebasing to a new Python version,
 #           remember to update the python3-docs package as well
-%global general_version %{pybasever}.14
+%global general_version %{pybasever}.16
 #global prerel ...
 %global upstream_version %{general_version}%{?prerel}
 Version: %{general_version}%{?prerel:~%{prerel}}
-Release: 1%{?dist}.2
+Release: 1%{?dist}
 License: Python
 
 
@@ -398,35 +398,6 @@ Patch329: 00329-fips.patch
 # Python/importlib_external.h to this patch but it'd make rebasing
 # a nightmare because it's basically a binary file.
 Patch353: 00353-architecture-names-upstream-downstream.patch
-
-# 00382 # 9e275dcdf3934b827994ecc3247d583d5bab7985
-# CVE-2015-20107
-#
-# Make mailcap refuse to match unsafe filenames/types/params (GH-91993)
-#
-# Upstream: https://github.com/python/cpython/issues/68966
-#
-# Tracker bug: https://bugzilla.redhat.com/show_bug.cgi?id=2075390
-Patch382: 00382-cve-2015-20107.patch
-
-# 00391 #
-# CVE-2022-42919
-#
-# Local privilege escalation via the multiprocessing forkserver start method.
-#
-# Upstream: https://github.com/python/cpython/issues/97514
-#
-# Tracker bug: https://bugzilla.redhat.com/show_bug.cgi?id=2138705
-Patch391: 00391-cve-2022-42919.patch
-
-# 00394 #
-# CVE-2022-45061: CPU denial of service via inefficient IDNA decoder
-#
-# gh-98433: Fix quadratic time idna decoding.
-#
-# There was an unnecessary quadratic loop in idna decoding. This restores
-# the behavior to linear.
-Patch394: 00394-cve-2022-45061-cpu-denial-of-service-via-inefficient-idna-decoder.patch
 
 # (New patches go here ^^^)
 #
@@ -1829,13 +1800,10 @@ CheckPython optimized
 # ======================================================
 
 %changelog
-* Mon Jan 09 2023 Charalampos Stratakis <cstratak@redhat.com> - 3.9.14-1.2
-- Security fix for CVE-2022-45061
-Resolves: rhbz#2144072
-
-* Mon Nov 07 2022 Lumír Balhar <lbalhar@redhat.com> - 3.9.14-1.1
-- Fix for CVE-2022-42919
-Resolves: rhbz#2138705
+* Thu Dec 08 2022 Charalampos Stratakis <cstratak@redhat.com> - 3.9.16-1
+- Update to 3.9.16
+- Security fixes for CVE-2022-42919 and CVE-2022-45061
+Resolves: rhbz#2138705, rhbz#2144072
 
 * Wed Sep 21 2022 Charalampos Stratakis <cstratak@redhat.com> - 3.9.14-1
 - Update to 3.9.14
